@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm: Giác hút và Forcep Sản khoa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+        }
+
+        /* Watermark */
+        body::after {
+            content: "TEAMDRCAT";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 10vw;
+            font-weight: 700;
+            color: rgba(128, 128, 128, 0.1);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Custom radio button styles */
+        .custom-radio input:checked + span .radio-dot {
+            transform: scale(1);
+        }
+        .correct-answer {
+            background-color: #d1fae5 !important;
+            border-left: 4px solid #10b981;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-left: 4px solid #ef4444;
+        }
+        .user-choice-wrong {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        .correct-choice-highlight {
+           color: #10b981;
+           font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="app" class="max-w-4xl mx-auto p-4 md:p-8">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-heart-pulse-fill text-blue-500" viewBox="0 0 16 16">
+                    <path d="M1.475 9.025a.5.5 0 0 1 .484.022l2.225 1.483a.5.5 0 0 1 .016.825l-2.225 1.483a.5.5 0 0 1-.484.022L.5 12.025l-.002-.015a.5.5 0 0 1 .5-.525l.002-.001h.004l1.473-1.048Zm13.05 0a.5.5 0 0 1 .484.022l2.225 1.483a.5.5 0 0 1 .016.825l-2.225 1.483a.5.5 0 0 1-.484.022L12.5 12.025l-.002-.015a.5.5 0 0 1 .5-.525l.002-.001h.004l1.473-1.048ZM4.968 9.539a.5.5 0 0 1 .69.019l1.98 1.585a.5.5 0 0 1 0 .812l-1.98 1.585a.5.5 0 0 1-.69.019L3.5 12.042a.5.5 0 0 1 .019-.69l1.43-1.813ZM11.032 9.54a.5.5 0 0 1 .69-.019l1.45 1.813a.5.5 0 0 1 .019.69l-1.45 1.813a.5.5 0 0 1-.69.019l-1.98-1.585a.5.5 0 0 1 0-.812l1.98-1.585Z"/>
+                    <path d="M8 3.012a4.4 4.4 0 0 0-3.522 1.596l-.003.004-.004.005C3.736 5.42 3.27 6.24 3.12 7H3a.5.5 0 0 1 0-1h.12c.138-.81.6-1.6 1.2-2.3l.003-.004.004-.005A5.4 5.4 0 0 1 8 2c1.8 0 3.4.8 4.5 2.12.6.7 1.062 1.49 1.182 2.3l.004.005.003.004a.5.5 0 0 1 0 1h-.12c-.15-1.133-.79-2.125-1.64-2.872A4.4 4.4 0 0 0 8 3.012Z"/>
+                </svg>
+                ÔN TẬP CÙNG TEAMDRCAT
+            </h1>
+            <p class="text-slate-500 mt-2">Chủ đề: Giác hút và Forcep Sản khoa</p>
+        </header>
+        
+        <!-- Results container -->
+        <div id="results-container" class="hidden bg-white p-6 rounded-lg shadow-lg mb-6 border-l-4 border-blue-500">
+            <h2 class="text-2xl font-bold mb-2">Kết quả bài làm</h2>
+            <p id="score" class="text-lg text-slate-700"></p>
+        </div>
+
+        <!-- Quiz container -->
+        <div id="quiz-container" class="space-y-6">
+            <!-- Questions will be injected here by JavaScript -->
+        </div>
+
+        <!-- Action buttons -->
+        <div class="mt-8 text-center">
+            <button id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                Nộp bài
+            </button>
+            <button id="retry-btn" class="hidden bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50">
+                Làm lại
+            </button>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-12 text-center">
+            <p class="text-slate-600 font-bold">DỮ LIỆU ĐƯỢC BIÊN SOẠN VÀ TỔNG HỢP BỞI TEAMDRCAT</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Giác hút sản khoa được chỉ định trong các trường hợp sau, chọn câu đúng:",
+                options: ["Doạ vỡ tử cung", "Mẹ bị nhiễm độc thai nghén.", "Mẹ bị bệnh tim mạch.", "Mẹ bị bệnh lao phổi, hen phế quản.", "Ngôi thai cúi hoặc quay không tốt."],
+                answer: "Ngôi thai cúi hoặc quay không tốt.",
+                explanation: "Giác hút có tác dụng hỗ trợ xoay và kéo thai nhi ra ngoài. Vì vậy, nó được chỉ định khi ngôi thai cúi hoặc quay không tốt để điều chỉnh ngôi thai về vị trí thuận lợi cho cuộc sanh."
+            },
+            {
+                question: "Giác hút sản khoa được chỉ định trong các trường hợp sau:",
+                options: ["Thai suy rõ ràng.", "Thai non tháng.", "Ngôi thai bất thường.", "Đầu có bướu huyết thanh to.", "Sa dây rau sau khi đẩy lên được."],
+                answer: "Sa dây rau sau khi đẩy lên được.",
+                explanation: "Khi sa dây rốn nhưng đã đẩy lên được, cần phải kết thúc cuộc sanh càng nhanh càng tốt để tránh nguy cơ dây rốn bị chèn ép trở lại gây suy thai cấp. Giác hút là một phương pháp can thiệp nhanh chóng trong trường hợp này."
+            },
+            {
+                question: "Giác hút sản khoa được làm trong các trường hợp sau:",
+                options: ["Mẹ có sẹo mổ cũ ở tử cung", "Mẹ bị bệnh toàn thân ở mức độ nặng.", "Ngôi chỏm.", "Khung chậu giới hạn.", "Đầu có bướu huyết thanh to."],
+                answer: "Ngôi chỏm.",
+                explanation: "Giác hút là thủ thuật đặt một chiếc cốc (nắp) lên đầu thai nhi. Vị trí đặt an toàn và hiệu quả nhất là trên xương đỉnh của ngôi chỏm. Các ngôi thai khác như ngôi mặt, ngôi trán là chống chỉ định."
+            },
+            {
+                question: "Điều nào không phải là biến chứng của giác hút:",
+                options: ["Tụ máu dưới màng xương.", "Xuất huyết não.", "Xuất huyết võng mạc.", "Toan máu.", "Trầy da đầu."],
+                answer: "Toan máu.",
+                explanation: "Toan máu (tình trạng máu của thai nhi có tính axit cao) thường là hậu quả của tình trạng suy thai, là lý do dẫn đến chỉ định can thiệp bằng giác hút, chứ không phải là biến chứng do thủ thuật này gây ra."
+            },
+            {
+                question: "Nắp giác hút số 6 có nghĩa là:",
+                options: ["Đường kính của nắp bằng 6cm.", "Đường kính của nắp 6cm.", "Chu vi của nắp 6cm.", "Áp lực bơm đạt 6kgF/cm2.", "Dung tích của nắp 6cm3."],
+                answer: "Đường kính của nắp 6cm.",
+                explanation: "Trong sản khoa, kích thước của nắp giác hút được quy định theo đường kính của nó, tính bằng centimet. Nắp số 6 tương ứng với đường kính 6cm."
+            },
+            {
+                question: "Chỉ định giúp sanh bằng giác hút:",
+                options: ["Ngôi ngưng xoay ở kiểu thế ngang.", "Mẹ tiền sản giật.", "Thai chậm tăng trưởng trong tử cung.", "Thai non tháng.", "Suy thai nặng."],
+                answer: "Mẹ tiền sản giật.",
+                explanation: "Ở sản phụ bị tiền sản giật, việc gắng sức rặn có thể làm tăng huyết áp và gây ra các biến chứng nguy hiểm (sản giật). Giác hút giúp rút ngắn giai đoạn sổ thai, giảm gánh nặng cho mẹ."
+            },
+            {
+                question: "Vị trí đặt nắp giác hút:",
+                options: ["Thóp trước.", "Cách thóp trước 6cm trên đường liên thóp.", "Thóp sau.", "Bướu đỉnh.", "Xương chẩm."],
+                answer: "Bướu đỉnh.",
+                explanation: "Vị trí đặt nắp giác hút lý tưởng là trên bướu đỉnh của đầu thai nhi, cách thóp sau khoảng 3cm và tâm của nắp nằm trên đường khớp dọc giữa. Vị trí này giúp thai cúi tốt nhất khi kéo."
+            },
+            {
+                question: "Biến chứng nào không gặp trong giúp sanh bằng giác hút:",
+                options: ["Bướu huyết thanh.", "Xuất huyết não màng não.", "Bướu huyết xương sọ.", "Liệt thần kinh VII.", "Rách sâu âm đạo."],
+                answer: "Xuất huyết não màng não.",
+                explanation: "Xuất huyết não màng não là một biến chứng rất hiếm gặp và nghiêm trọng, thường liên quan đến các cuộc sanh khó hoặc can thiệp bằng Forceps hơn là giác hút. Các biến chứng thường gặp của giác hút là tại chỗ như bướu huyết thanh, bướu huyết xương sọ."
+            },
+            {
+                question: "Điều kiện giúp sanh bằng giác hút:",
+                options: ["Cổ tử cung mở trọn hoặc gần trọn.", "Bàng quang trống.", "Ngôi đầu.", "Sản phụ rặn tốt.", "Đầu lọt +1 đến +3."],
+                answer: "Bàng quang trống.",
+                explanation: "Bàng quang đầy sẽ cản trở đường ra của thai nhi và tăng nguy cơ tổn thương bàng quang. Do đó, thông tiểu để làm trống bàng quang là một trong những điều kiện bắt buộc trước khi thực hiện thủ thuật."
+            },
+            { question: "Forceps được chỉ định trong trường hợp doạ vỡ tử cung mà đầu đã lọt.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Khi có dấu hiệu doạ vỡ tử cung và đầu thai đã lọt thấp, việc dùng Forceps để đưa thai ra nhanh là một cấp cứu sản khoa nhằm cứu cả mẹ và con, tránh được nguy cơ vỡ tử cung thực sự." },
+            { question: "Forceps được chỉ định trong trường hợp nhiễm độc thai nghén, tiền sản giật, sản giật.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Tương tự giác hút, Forceps giúp kết thúc nhanh giai đoạn sổ thai, tránh cho người mẹ bị các bệnh lý nặng như tiền sản giật, sản giật phải gắng sức rặn, có thể làm bệnh nặng hơn." },
+            { question: "Forceps được chỉ định trong trường hợp ngôi mặt.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Ngôi mặt kiểu cằm-sau là chống chỉ định tuyệt đối của Forceps. Ngôi mặt kiểu cằm-trước có thể cân nhắc nhưng rất hạn chế. Nói chung, ngôi mặt là một chống chỉ định của Forceps." },
+            { question: "Forceps được chỉ định trong trường hợp khung chậu giới hạn.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Bất tương xứng đầu chậu (khung chậu giới hạn, hẹp, méo) là chống chỉ định tuyệt đối của cả Forceps và giác hút. Cố gắng can thiệp sẽ gây ra những sang chấn nghiêm trọng cho cả mẹ và con." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ bị bệnh tim mạch.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Các bệnh tim mạch nặng có thể trở nên trầm trọng hơn khi sản phụ gắng sức rặn. Forceps giúp rút ngắn giai đoạn hai của chuyển dạ, giảm gánh nặng cho hệ tim mạch của mẹ." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ bị bệnh lao phổi, hen phế quản.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Việc gắng sức rặn có thể gây suy hô hấp hoặc khởi phát cơn hen cấp ở những sản phụ có bệnh lý này. Forceps được chỉ định để giảm bớt sự gắng sức đó." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ bị bệnh thận.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Các bệnh lý thận nặng có thể bị ảnh hưởng bởi sự thay đổi huyết động trong quá trình rặn đẻ. Can thiệp bằng Forceps giúp cuộc sanh kết thúc nhanh hơn, an toàn hơn cho mẹ." },
+            { question: "Forceps được chỉ định trong trường hợp ngôi trán.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Ngôi trán là ngôi bất thường có đường kính lọt lớn, không thể sanh ngả âm đạo và là chống chỉ định tuyệt đối của Forceps. Trường hợp này cần phải mổ lấy thai." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ rặn quá 1h mà không chuyển.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Đây là định nghĩa của giai đoạn sổ thai kéo dài, là một chỉ định phổ biến cho việc can thiệp bằng Forceps hoặc giác hút. Tuy nhiên, câu hỏi này trong file gốc đánh dấu là Sai, có thể có sự nhầm lẫn trong dữ liệu gốc." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ bị bệnh nội tiết: addison, basedow.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Các bệnh nội tiết nặng như suy thượng thận (Addison) hay cường giáp (Basedow) khiến cơ thể mẹ không chịu được stress của cuộc chuyển dạ kéo dài. Forceps giúp giảm gánh nặng này." },
+            { question: "Forceps được chỉ định trong trường hợp thai suy.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Khi có dấu hiệu suy thai ở giai đoạn cuối chuyển dạ, việc lấy thai ra nhanh chóng là cực kỳ quan trọng. Forceps là một công cụ hiệu quả để thực hiện việc này." },
+            { question: "Forceps được chỉ định trong trường hợp thai non tháng.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Đầu của thai non tháng mềm và dễ bị tổn thương do áp lực. Forceps giúp bảo vệ đầu thai nhi khỏi áp lực của cơn co tử cung và tầng sinh môn, do đó được chỉ định để giúp sanh an toàn hơn cho thai non tháng." },
+            { question: "Forceps được làm trong trường hợp thai đã chết.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Khi thai đã chết, ưu tiên hàng đầu là sự an toàn cho mẹ. Các thủ thuật như nội xoay thai, cắt thai... sẽ được ưu tiên hơn để tránh sang chấn cho mẹ. Forceps không phải là lựa chọn ưu tiên." },
+            { question: "Forceps được làm khi không có bất tương xứng khung chậu và thai nhi.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Đây là điều kiện tiên quyết. Nếu có bất tương xứng đầu chậu, mọi nỗ lực kéo thai qua ngả âm đạo đều sẽ thất bại và gây nguy hiểm. Bắt buộc phải mổ lấy thai." },
+            { question: "Forceps được làm khi ngôi đã lọt.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Forceps chỉ được áp dụng khi đầu thai đã lọt qua eo trên của khung chậu. Nếu đầu còn cao, thủ thuật sẽ rất khó khăn và nguy hiểm." },
+            { question: "Forceps được làm khi cổ tử cung còn viền.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Điều kiện bắt buộc để thực hiện Forceps là cổ tử cung phải mở trọn. Nếu còn viền, việc đưa kềm vào và kéo thai sẽ gây rách cổ tử cung nghiêm trọng." },
+            { question: "Giác hút sản khoa được chỉ định trong trường hợp mẹ bị bệnh toàn thân ở mức độ nhẹ.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Với các bệnh toàn thân nhẹ, nếu mẹ không đủ sức rặn hoặc cần rút ngắn thời gian rặn, giác hút là một lựa chọn can thiệp phù hợp và ít sang chấn hơn Forceps." },
+            { question: "Giác hút sản khoa được chỉ định trong trường hợp thai cúi hoặc quay không tốt.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Tương tự Forceps, giác hút có thể giúp xoay và hướng dẫn đầu thai nhi cúi tốt hơn, thuận lợi cho việc đi qua ống đẻ." },
+            { question: "Giác hút sản khoa được chỉ định trong trường hợp thai mới suy.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Câu hỏi này trong file gốc đánh dấu là Sai. Lý giải có thể là 'thai mới suy' là một tình trạng chưa rõ ràng, cần theo dõi thêm. Giác hút thường được chỉ định khi có dấu hiệu suy thai rõ ràng và cần can thiệp nhanh." },
+            { question: "Giác hút sản khoa được chỉ định trong trường hợp thai non tháng.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Giác hút tạo một lực hút lên đầu thai nhi, có thể gây tổn thương cho đầu thai non tháng vốn rất mềm. Do đó, đây là một chống chỉ định tương đối, Forceps thường được ưu tiên hơn để bảo vệ đầu thai." },
+            { question: "Giác hút sản khoa được chỉ định trong trường hợp ngôi mặt.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Ngôi mặt là chống chỉ định tuyệt đối của giác hút vì không thể đặt nắp hút lên mặt thai nhi để kéo một cách an toàn." },
+            { question: "Rách cổ tử cung là tai biến của Forceps và giác hút.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Cả hai thủ thuật đều có nguy cơ gây rách cổ tử cung nếu không được thực hiện đúng kỹ thuật, đặc biệt là khi cổ tử cung chưa mở trọn hoặc khi kéo quá mạnh." },
+            { question: "Tổn thương tầng sinh môn là tai biến của Forceps và giác hút.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Việc đưa dụng cụ vào âm đạo và kéo thai ra có thể làm tăng nguy cơ rách tầng sinh môn ở các mức độ khác nhau. Cắt tầng sinh môn chủ động thường được thực hiện để giảm thiểu tổn thương này." },
+            { question: "Forceps và giác hút không gây sây-sát da đầu thai nhi.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Cả hai thủ thuật đều có thể gây sây sát da đầu. Giác hút có thể gây bướu huyết thanh, còn Forceps có thể để lại vết hằn của cành kềm trên mặt hoặc đầu thai nhi." },
+            { question: "Chảy máu não, màng não là tai biến của Forceps và giác hút.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Đây là một biến chứng hiếm gặp nhưng rất nghiêm trọng, có thể xảy ra ở cả hai thủ thuật nếu thực hiện không đúng kỹ thuật, kéo quá mạnh hoặc có các yếu tố nguy cơ khác từ thai nhi." },
+            { question: "Chấn thương đầu, mặt thai nhi là tai biến của Forceps và giác hút.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Forceps có thể gây liệt dây thần kinh mặt, vết hằn trên má. Giác hút có thể gây bướu huyết thanh, tụ máu dưới da đầu. Đây đều là những chấn thương có thể xảy ra." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ không còn sức rặn.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Đây là một trong những chỉ định phổ biến nhất của Forceps và giác hút, được gọi là 'giai đoạn sổ thai kéo dài do mẹ kiệt sức'." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ đau nhiều, kích động, vật vã.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Tình trạng kích động của mẹ làm cho việc đặt Forceps trở nên khó khăn và nguy hiểm. Cần phải an thần hoặc gây tê tại chỗ cho mẹ trước khi thực hiện thủ thuật." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ có sẹo mổ cũ ở tử cung.", options: ["Đúng", "Sai"], answer: "Đúng", explanation: "Việc gắng sức rặn ở sản phụ có sẹo mổ cũ có thể làm tăng nguy cơ nứt, vỡ tử cung. Forceps giúp giảm áp lực lên tử cung bằng cách rút ngắn giai đoạn sổ thai." },
+            { question: "Forceps được chỉ định trong trường hợp mẹ bị bệnh toàn thân ở mức độ nhẹ.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Với bệnh toàn thân mức độ nhẹ, sản phụ thường vẫn có thể gắng sức rặn sanh bình thường. Can thiệp chỉ được đặt ra khi bệnh ở mức độ nặng hoặc có dấu hiệu mẹ không đủ sức." },
+            { question: "Forceps được chỉ định trong trường hợp sa tay.", options: ["Đúng", "Sai"], answer: "Sai", explanation: "Sa tay bên ngôi đầu (ngôi chỏm) không phải là chỉ định của Forceps. Cần phải đẩy tay lên hoặc chuyển mổ lấy thai nếu không thể đẩy được." },
+            {
+                question: "Chọn câu đúng khi so sánh Forcep và giác hút:",
+                options: ["Forcep gây nhiều tai biến cho con hơn giác hút", "Forcep có nhiều chống chỉ định hơn giác hút", "Giác hút gây tai biến cho mẹ ít hơn forcep", "Khi làm forceps thất bại có thể chuyển sang làm giác hút"],
+                answer: "Giác hút gây tai biến cho mẹ ít hơn forcep",
+                explanation: "Giác hút là một thủ thuật ít xâm lấn hơn đối với mẹ. Nó không cần đưa dụng cụ kim loại sâu vào âm đạo như Forceps nên ít gây tổn thương tầng sinh môn và các cấu trúc xung quanh hơn."
+            },
+            {
+                question: "Chọn một câu đúng nhất trong các ý sau:",
+                options: ["Nên hạn chế forcep vì thủ thuật này gây nhiều tai biến", "Ở tuyến cơ sở nơi không đủ điều kiện mổ lấy thai thì nên thay thế bằng forceps", "Chỉ các bác sỹ sản khoa có kinh nghiệm mới nên làm forceps", "Forceps có thể thay thế hoàn toàn giác hút"],
+                answer: "Forceps có thể thay thế hoàn toàn giác hút",
+                explanation: "Về mặt lý thuyết, những trường hợp làm được giác hút thì đều có thể làm được Forceps, và Forceps còn có những chỉ định mà giác hút không làm được (VD: giúp sanh ngôi mông, giúp sanh cho thai non tháng). Do đó, Forceps có thể thay thế giác hút."
+            },
+            {
+                question: "Sản phụ chuyển dạ đẻ đủ tháng, CCTC tần số 4-5, CTC mở hết 10 phút, ngôi lọt thấp kiểu thế chẩm vệ, tim thai 70 L/ph đã 2 phút. Cách xử trí tốt nhất trong trường hợp này là:",
+                options: ["Forceps", "Giác hút", "Mổ lấy thai", "Hồi sức thai"],
+                answer: "Forceps",
+                explanation: "Đây là tình trạng suy thai cấp (tim thai < 100l/p kéo dài) khi đầu đã lọt thấp. Cần phải lấy thai ra ngay lập tức. Forceps là thủ thuật lấy thai nhanh nhất trong trường hợp này. Giác hút cần thời gian để tạo áp lực, mổ lấy thai sẽ lâu hơn."
+            }
+        ].filter(q => q.question && q.options && q.answer); 
+
+        function getRandomQuestions(allQuestions, numQuestions) {
+             const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
+             return shuffled.slice(0, numQuestions);
+        }
+
+        let currentQuestions = [];
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const scoreElement = document.getElementById('score');
+        const submitBtn = document.getElementById('submit-btn');
+        const retryBtn = document.getElementById('retry-btn');
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function loadQuiz() {
+            quizContainer.innerHTML = '';
+            resultsContainer.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+            retryBtn.classList.add('hidden');
+
+            currentQuestions = getRandomQuestions(quizData, 19);
+
+            currentQuestions.forEach((q, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'bg-white p-6 rounded-lg shadow-md transition-all duration-300';
+                
+                let optionsHTML = '';
+                const shuffledOptions = [...q.options];
+                shuffleArray(shuffledOptions);
+
+                shuffledOptions.forEach(option => {
+                    optionsHTML += `
+                        <label class="custom-radio flex items-center p-3 mt-2 rounded-md border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors">
+                            <input type="radio" name="question${index}" value="${option}" class="hidden">
+                            <span class="w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center mr-3 transition-all">
+                                <span class="radio-dot w-3 h-3 bg-blue-600 rounded-full transform scale-0 transition-transform"></span>
+                            </span>
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                questionEl.innerHTML = `
+                    <h3 class="text-lg font-semibold text-slate-800">Câu ${index + 1}: ${q.question}</h3>
+                    <div class="mt-4" id="options-container-${index}">${optionsHTML}</div>
+                    <div id="explanation-${index}" class="mt-3 text-sm hidden p-3 rounded-md bg-gray-100 text-slate-700"></div>
+                `;
+                quizContainer.appendChild(questionEl);
+            });
+        }
+
+        submitBtn.addEventListener('click', () => {
+            let score = 0;
+            const inputs = document.querySelectorAll('input[type="radio"]');
+            inputs.forEach(input => input.disabled = true);
+
+            currentQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const explanationEl = document.getElementById(`explanation-${index}`);
+                const optionsContainer = document.getElementById(`options-container-${index}`);
+                const allLabels = optionsContainer.querySelectorAll('label');
+
+                let answeredCorrectly = false;
+
+                if (selectedOption) {
+                    if (selectedOption.value === q.answer) {
+                        score++;
+                        answeredCorrectly = true;
+                    }
+                    
+                    const parentLabel = selectedOption.parentElement;
+                    if(answeredCorrectly) {
+                       parentLabel.classList.add('correct-answer');
+                    } else {
+                       parentLabel.classList.add('wrong-answer');
+                       selectedOption.nextElementSibling.nextElementSibling.classList.add('user-choice-wrong');
+                    }
+                }
+
+                allLabels.forEach(label => {
+                    const radio = label.querySelector('input');
+                    if (radio.value === q.answer) {
+                        if (!answeredCorrectly) {
+                             label.classList.add('correct-answer');
+                        }
+                        label.querySelector('span:last-child').classList.add('correct-choice-highlight');
+                    }
+                });
+
+                // Show explanation
+                explanationEl.innerHTML = `<strong>Đáp án đúng:</strong> ${q.answer}<br><em class="mt-1 block"><strong>Giải thích:</strong> ${q.explanation || 'Không có giải thích chi tiết.'}</em>`;
+                explanationEl.classList.remove('hidden');
+            });
+
+            scoreElement.textContent = `Bạn đã trả lời đúng ${score} trên ${currentQuestions.length} câu.`;
+            resultsContainer.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+            retryBtn.classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        retryBtn.addEventListener('click', () => {
+            loadQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        loadQuiz();
+    </script>
+</body>
+</html>
+
